@@ -369,6 +369,58 @@
         letter-spacing: -0.04em;
       }
 
+      .client-strip {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin: 26px 0 8px;
+      }
+
+      .client-strip span:first-child {
+        font-family: "Courier New", Consolas, monospace;
+        font-size: 0.46rem;
+        letter-spacing: 0.28em;
+        text-transform: uppercase;
+        color: var(--text-secondary);
+      }
+
+      .client-pill {
+        padding: 8px 10px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 12px;
+        background: rgba(20, 23, 28, 0.6);
+        color: var(--text-secondary);
+        font-size: 0.78rem;
+      }
+
+      .stat-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+        margin-top: 30px;
+      }
+
+      .stat-card {
+        padding: 18px;
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent), var(--surface);
+      }
+
+      .stat-card strong {
+        display: block;
+        font-size: 2rem;
+        line-height: 1;
+        margin-bottom: 6px;
+        letter-spacing: -0.05em;
+      }
+
+      .stat-card span {
+        color: var(--text-secondary);
+        font-size: 0.88rem;
+      }
+
       .work-grid {
         display: grid;
         grid-template-columns: 1.2fr 0.8fr 0.8fr;
@@ -724,16 +776,38 @@
             <div>
               <div class="eyebrow">Available for frontend / full-stack roles</div>
               <h1>
-                I build interfaces that
-                <span class="accent">feel like they were built on purpose.</span>
+                Full-stack developer.
+                <span class="accent">Frontend-obsessed.</span>
               </h1>
               <p>
-                MERN-stack developer based in the UAE, currently shipping production work for global event clients — and building side projects that push into design systems, motion, and interface craft.
+                I design and ship thoughtful interfaces, reliable product systems, and polished interactions — balancing frontend craft with the backend decisions that make experiences actually work.
               </p>
+
+              <div class="client-strip" aria-label="Selected client brands">
+                <span>Clients</span>
+                <span class="client-pill">Google</span>
+                <span class="client-pill">Meta</span>
+                <span class="client-pill">Chanel</span>
+              </div>
 
               <div class="hero-actions">
                 <a class="primary-button" href="#work">View work</a>
                 <a class="secondary-button" href="#contact">Get in touch</a>
+              </div>
+
+              <div class="stat-grid" aria-label="Portfolio highlights">
+                <div class="stat-card">
+                  <strong>20+</strong>
+                  <span>global clients shipped for</span>
+                </div>
+                <div class="stat-card">
+                  <strong>3</strong>
+                  <span>core product builds in motion</span>
+                </div>
+                <div class="stat-card">
+                  <strong>1</strong>
+                  <span>frontend-led product mindset</span>
+                </div>
               </div>
             </div>
 
@@ -792,7 +866,7 @@
                 </div>
                 <div class="visual" aria-hidden="true"></div>
                 <h3>PickAPart</h3>
-                <p>A full-stack PC builder with guided compatibility, region-aware pricing, and persistent builds.</p>
+                <p>A guided PC builder with compatibility logic, session-aware persistence, and clear product decision flows.</p>
                 <div class="tags">
                   <span class="tag">React</span>
                   <span class="tag">Node</span>
@@ -808,7 +882,7 @@
                 </div>
                 <div class="visual" aria-hidden="true"></div>
                 <h3>Dtales</h3>
-                <p>Website systems and portfolio presentation for event campaigns for global brands.</p>
+                <p>Production websites for experiential events, with portfolio systems tailored to different campaign needs.</p>
                 <div class="tags">
                   <span class="tag">WordPress</span>
                   <span class="tag">UX</span>
@@ -824,7 +898,7 @@
                 </div>
                 <div class="visual" aria-hidden="true"></div>
                 <h3>Platformer</h3>
-                <p>A polished 2D Unity game with enemy AI, progression, and tight interaction feel.</p>
+                <p>A 2D Unity game exploring enemy AI, stylized progression, and an interaction-first play feel.</p>
                 <div class="tags">
                   <span class="tag">Unity</span>
                   <span class="tag">C#</span>
@@ -963,7 +1037,7 @@
               <a class="email" href="mailto:jmvitto01@gmail.com">jmvitto01@gmail.com</a>
               <div class="contact-links">
                 <a href="https://www.linkedin.com/in/johnmhelvs-vitto-54151333" target="_blank" rel="noreferrer">LinkedIn</a>
-                <a href="https://github.com" target="_blank" rel="noreferrer">GitHub</a>
+                <a href="https://github.com/mjgrant" target="_blank" rel="noreferrer">GitHub</a>
                 <a href="resume.pdf" target="_blank" rel="noreferrer">Download résumé</a>
               </div>
             </div>
