@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>John Mhelvs Vitto — Frontend-Focused Full-Stack Developer</title>
+    <meta
+      name="description"
+      content="John Mhelvs Vitto is a full-stack developer focused on frontend craft, product interfaces, and thoughtful design systems."
+    />
+    <style>
+      :root {
+        --bg: #0b0d10;
+        --surface: #14171c;
+        --surface-hover: #1b1f26;
+        --border: #262b33;
+        --text-primary: #f5f3ef;
+        --text-secondary: #9aa0a6;
+        --accent: #ff6a3d;
+        --accent-soft: rgba(255, 106, 61, 0.12);
+        --success: #7dd3a0;
+        --shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+        --radius: 24px;
+        --container: min(1120px, calc(100vw - 64px));
+        --transition: 180ms ease;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        background:
+          radial-gradient(circle at top left, rgba(255, 106, 61, 0.16), transparent 28%),
+          radial-gradient(circle at bottom right, rgba(125, 211, 160, 0.08), transparent 18%),
+          var(--bg);
+        color: var(--text-primary);
+        font-family: Inter, "Segoe UI", Helvetica, Arial, sans-serif;
+        line-height: 1.6;
+      }
+
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+
+      img {
+        display: block;
+        max-width: 100%;
+      }
+
+      .page {
+        position: relative;
+        overflow-x: hidden;
+      }
+
+      .container {
+        width: var(--container);
+        margin: 0 auto;
+      }
+
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        padding: 18px 0;
+        backdrop-filter: blur(18px);
+        background: linear-gradient(180deg, rgba(11, 13, 16, 0.72), rgba(11, 13, 16, 0.2));
+      }
+
+      .header-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .logo {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+      }
+
+      .logo-mark {
+        width: 44px;
+        height: 44px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 14px;
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 106, 61, 0.15));
+        font-family: "Courier New", Consolas, monospace;
+        font-size: 0.76rem;
+        font-weight: 700;
+        letter-spacing: 0.4em;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 40px;
+      }
+
+      .nav-links a {
+        color: var(--text-secondary);
+        font-size: 0.98rem;
+      }
+
+      .nav-links a:hover,
+      .nav-links a:focus-visible {
+        color: var(--text-primary);
+      }
+
+      .resume-button,
+      .primary-button,
+      .secondary-button,
+      .cta-link {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 14px;
+        transition: transform var(--transition), border-color var(--transition), background var(--transition);
+      }
+
+      .resume-button {
+        padding: 12px 18px;
+        border: 1px solid var(--border);
+        background: transparent;
+        color: var(--text-primary);
+      }
+
+      .resume-button:hover,
+      .resume-button:focus-visible,
+      .primary-button:hover,
+      .primary-button:focus-visible,
+      .secondary-button:hover,
+      .secondary-button:focus-visible,
+      .cta-link:hover,
+      .cta-link:focus-visible {
+        transform: translateY(-2px);
+      }
+
+      .hero {
+        padding: 48px 0 56px;
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 38px;
+        align-items: center;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 24px;
+        color: var(--text-secondary);
+        font-family: "Courier New", Consolas, monospace;
+        font-size: 0.64rem;
+        letter-spacing: 0.32em;
+        text-transform: uppercase;
+      }
+
+      .eyebrow::before {
+        content: "";
+        width: 44px;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, var(--accent));
+      }
+
+      .hero h1 {
+        margin: 0;
+        font-size: clamp(3.2rem, 8vw, 5.2rem);
+        line-height: 0.98;
+        letter-spacing: -0.055em;
+      }
+
+      .hero .accent {
+        color: var(--accent);
+      }
+
+      .hero p {
+        margin: 18px 0 26px;
+        font-size: 1.18rem;
+        max-width: 48rem;
+        color: var(--text-secondary);
+      }
+
+      .hero-actions {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 16px;
+        margin-bottom: 24px;
+      }
+
+      .primary-button {
+        padding: 16px 22px;
+        background: linear-gradient(135deg, #ff8a5a, var(--accent));
+        color: #120d09;
+        font-weight: 700;
+        box-shadow: 0 16px 30px rgba(255, 106, 61, 0.25);
+      }
+
+      .secondary-button {
+        padding: 16px 20px;
+        border: 1px solid var(--border);
+        color: var(--text-primary);
+      }
+
+      .hero-card {
+        background:
+          radial-gradient(circle at top right, rgba(255, 106, 61, 0.25), transparent 26%),
+          linear-gradient(180deg, #1a1e24, #12151a);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 28px;
+        padding: 18px;
+        box-shadow: var(--shadow);
+      }
+
+      .mock-device {
+        border-radius: 24px;
+        background: linear-gradient(180deg, #101318, #0d1014);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        padding: 16px;
+      }
+
+      .mock-window {
+        border-radius: 18px;
+        border: 1px solid rgba(255, 255, 255, 0.04);
+        overflow: hidden;
+        background: linear-gradient(180deg, #151a20, #0f1216);
+      }
+
+      .mock-topbar {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 14px 16px;
+        background: #171b20;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      }
+
+      .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 999px;
+        background: #4f5560;
+      }
+
+      .dot:first-child {
+        background: #ff6a3d;
+      }
+
+      .dot:nth-child(2) {
+        background: #f4c26b;
+      }
+
+      .dot:nth-child(3) {
+        background: #7dd3a0;
+      }
+
+      .mock-contents {
+        padding: 18px;
+      }
+
+      .mini-builder {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .mini-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+
+      .mini-card {
+        padding: 12px;
+        background: #101318;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        border-radius: 14px;
+      }
+
+      .mini-label {
+        display: block;
+        font-family: "Courier New", Consolas, monospace;
+        font-size: 0.46rem;
+        letter-spacing: 0.26em;
+        text-transform: uppercase;
+        color: var(--text-secondary);
+        margin-bottom: 10px;
+      }
+
+      .mini-stats {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .mini-price {
+        font-weight: 700;
+        font-size: 1.1rem;
+      }
+
+      .mini-badge {
+        padding: 5px 8px;
+        background: var(--accent-soft);
+        color: var(--accent);
+        border-radius: 10px;
+        font-family: "Courier New", Consolas, monospace;
+        font-size: 0.45rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+      }
+
+      .mini-visual {
+        margin-top: 12px;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .mini-block {
+        height: 72px;
+        border-radius: 14px;
+        background: linear-gradient(180deg, #1f2530, #151a20);
+        border: 1px solid rgba(255, 255, 255, 0.04);
+      }
+
+      .mini-block.highlight {
+        background: linear-gradient(180deg, rgba(255, 106, 61, 0.5), rgba(255, 106, 61, 0.12));
+        border-color: rgba(255, 106, 61, 0.2);
+      }
+
+      section {
+        padding: 56px 0;
+      }
+
+      .section-title {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 32px;
+      }
+
+      .section-title span {
+        font-family: "Courier New", Consolas, monospace;
+        font-size: 0.62rem;
+        letter-spacing: 0.34em;
+        text-transform: uppercase;
+        color: var(--accent);
+      }
+
+      .section-title h2 {
+        margin: 0;
+        font-size: clamp(2.3rem, 4vw, 3.2rem);
+        letter-spacing: -0.04em;
+      }
+
+      .work-grid {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr 0.8fr;
+        gap: 22px;
+      }
+
+      .project-card {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        padding: 20px;
+        border: 1px solid var(--border);
+        border-radius: 24px;
+        background:
+          linear-gradient(180deg, rgba(255, 255, 255, 0.025), transparent),
+          var(--surface);
+        overflow: hidden;
+      }
+
+      .project-card:hover {
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), transparent), var(--surface-hover);
+        border-color: rgba(255, 106, 61, 0.4);
+      }
+
+      .project-card.featured {
+        min-height: 420px;
+      }
+
+      .project-card:nth-child(2),
+      .project-card:nth-child(3) {
+        min-height: 320px;
+      }
+
+      .project-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .project-top span {
+        font-family: "Courier New", Consolas, monospace;
+        font-size: 0.5rem;
+        letter-spacing: 0.28em;
+        text-transform: uppercase;
+        color: var(--text-secondary);
+      }
+
+      .project-card .visual {
+        aspect-ratio: 4 / 3;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        border-radius: 18px;
+        background: linear-gradient(135deg, #20252c, #14181d);
+        position: relative;
+      }
+
+      .project-card .visual::before,
+      .project-card .visual::after {
+        content: "";
+        position: absolute;
+        border-radius: 16px;
+        border: 1px solid rgba(255, 255, 255, 0.04);
+      }
+
+      .project-card .visual::before {
+        inset: 12px;
+        background:
+          radial-gradient(circle at top left, rgba(255, 106, 61, 0.35), transparent 24%),
+          linear-gradient(180deg, rgba(255, 255, 255, 0.05), transparent),
+          #13161a;
+      }
+
+      .project-card .visual::after {
+        inset: 30px;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), transparent);
+      }
+
+      .project-card h3 {
+        margin: 0;
+        font-size: 2rem;
+        letter-spacing: -0.04em;
+      }
+
+      .project-card p {
+        margin: 0;
+        color: var(--text-secondary);
+      }
+
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .tag {
+        padding: 8px 10px;
+        background: var(--accent-soft);
+        border: 1px solid transparent;
+        border-radius: 12px;
+        font-family: "Courier New", Consolas, monospace;
+        font-size: 0.46rem;
+        letter-spacing: 0.26em;
+        text-transform: uppercase;
+        color: var(--accent);
+      }
+
+      .cta-link {
+        margin-top: auto;
+        padding: 12px 0;
+        border-top: 1px solid var(--border);
+        color: var(--text-primary);
+        justify-content: space-between;
+        font-weight: 600;
+      }
+
+      .about-grid {
+        display: grid;
+        grid-template-columns: 0.9fr 1.1fr;
+        gap: 44px;
+        align-items: center;
+      }
+
+      .portrait {
+        position: relative;
+        padding: 18px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 28px;
+        background: linear-gradient(180deg, #1b2024, #12151a);
+      }
+
+      .portrait-frame {
+        aspect-ratio: 4 / 5;
+        border-radius: 22px;
+        background:
+          radial-gradient(circle at 40% 32%, rgba(255, 106, 61, 0.7), transparent 18%),
+          radial-gradient(circle at 58% 58%, rgba(125, 211, 160, 0.2), transparent 16%),
+          linear-gradient(180deg, #2d343d, #171a1f);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .portrait-frame::before,
+      .portrait-frame::after {
+        content: "";
+        position: absolute;
+        background: linear-gradient(180deg, #f6e7d6, #d7b6a2 45%, #8d695e 100%);
+      }
+
+      .portrait-frame::before {
+        width: 44%;
+        height: 58%;
+        left: 28%;
+        top: 18%;
+        border-radius: 50% 50% 45% 45%;
+      }
+
+      .portrait-frame::after {
+        width: 64%;
+        height: 54%;
+        left: 18%;
+        bottom: -10%;
+        border-radius: 50% 50% 40% 40%;
+        background: linear-gradient(180deg, #2d343d, #15181d);
+      }
+
+      .bio {
+        font-size: 1.08rem;
+        color: var(--text-secondary);
+      }
+
+      .skill-grid {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .skill-group {
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.025), transparent), var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 18px;
+      }
+
+      .skill-group h3 {
+        margin: 0 0 12px;
+        font-size: 0.66rem;
+        letter-spacing: 0.32em;
+        text-transform: uppercase;
+        font-family: "Courier New", Consolas, monospace;
+        color: var(--text-secondary);
+      }
+
+      .skill-group ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+
+      .skill-group li {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 10px;
+      }
+
+      .skill-group li::before {
+        content: "";
+        width: 8px;
+        height: 8px;
+        border-radius: 999px;
+        background: var(--accent);
+      }
+
+      .skill-group .learning {
+        color: var(--accent);
+      }
+
+      .timeline {
+        position: relative;
+        display: grid;
+        gap: 18px;
+      }
+
+      .timeline::before {
+        content: "";
+        position: absolute;
+        left: 10px;
+        top: 6px;
+        bottom: 6px;
+        width: 1px;
+        background: linear-gradient(180deg, transparent, var(--border), transparent);
+      }
+
+      .timeline-item {
+        display: grid;
+        grid-template-columns: 60px 1fr;
+        gap: 26px;
+      }
+
+      .timeline-dot {
+        width: 20px;
+        height: 20px;
+        border-radius: 999px;
+        margin-top: 8px;
+        background: linear-gradient(180deg, #ff8a5a, var(--accent));
+        box-shadow: 0 0 0 8px rgba(255, 106, 61, 0.08);
+        z-index: 1;
+      }
+
+      .timeline-card {
+        padding: 18px;
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent), var(--surface);
+      }
+
+      .timeline-card h3 {
+        margin: 0;
+        font-size: 1.4rem;
+        letter-spacing: -0.03em;
+      }
+
+      .timeline-card span {
+        display: inline-block;
+        margin-top: 4px;
+        color: var(--accent);
+        font-family: "Courier New", Consolas, monospace;
+        font-size: 0.52rem;
+        letter-spacing: 0.28em;
+        text-transform: uppercase;
+      }
+
+      .timeline-card p {
+        margin: 10px 0 0;
+        color: var(--text-secondary);
+      }
+
+      .contact-card {
+        padding: 28px;
+        border: 1px solid var(--border);
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.025), transparent), var(--surface);
+        border-radius: 28px;
+      }
+
+      .contact-card .email {
+        display: block;
+        margin-top: 10px;
+        font-size: clamp(2rem, 4vw, 3rem);
+        font-weight: 700;
+        letter-spacing: -0.05em;
+      }
+
+      .contact-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        margin-top: 24px;
+      }
+
+      .contact-links a {
+        padding: 12px 16px;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+      }
+
+      footer {
+        padding: 24px 0 42px;
+        color: var(--text-secondary);
+      }
+
+      @media (max-width: 900px) {
+        .hero-grid,
+        .about-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .nav-links {
+          display: none;
+        }
+
+        .work-grid,
+        .skill-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .hero {
+          padding-top: 24px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header class="site-header">
+        <div class="container header-inner">
+          <a class="logo" href="#home" aria-label="John Mhelvs Vitto home">
+            <span class="logo-mark">JV</span>
+            <span>John Mhelvs Vitto</span>
+          </a>
+
+          <nav class="nav-links" aria-label="Main navigation">
+            <a href="#work">Work</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+            <a class="resume-button" href="resume.pdf" target="_blank" rel="noreferrer">Résumé</a>
+          </nav>
+        </div>
+      </header>
+
+      <main id="home">
+        <section class="hero">
+          <div class="container hero-grid">
+            <div>
+              <div class="eyebrow">Available for frontend / full-stack roles</div>
+              <h1>
+                I build interfaces that
+                <span class="accent">feel like they were built on purpose.</span>
+              </h1>
+              <p>
+                MERN-stack developer based in the UAE, currently shipping production work for global event clients — and building side projects that push into design systems, motion, and interface craft.
+              </p>
+
+              <div class="hero-actions">
+                <a class="primary-button" href="#work">View work</a>
+                <a class="secondary-button" href="#contact">Get in touch</a>
+              </div>
+            </div>
+
+            <div class="hero-card" aria-label="Featured interactive preview">
+              <div class="mock-device">
+                <div class="mock-window">
+                  <div class="mock-topbar" aria-hidden="true">
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                  </div>
+                  <div class="mock-contents">
+                    <div class="mini-builder">
+                      <div class="mini-card">
+                        <span class="mini-label">Build</span>
+                        <div class="mini-stats">
+                          <span class="mini-price">$2,340</span>
+                          <span class="mini-badge">Live</span>
+                        </div>
+                      </div>
+                      <div class="mini-row">
+                        <div class="mini-card">
+                          <span class="mini-label">CPU</span>
+                          <strong>Ryzen 9</strong>
+                        </div>
+                        <div class="mini-card">
+                          <span class="mini-label">GPU</span>
+                          <strong>RTX 4080</strong>
+                        </div>
+                      </div>
+                      <div class="mini-visual" aria-hidden="true">
+                        <div class="mini-block highlight"></div>
+                        <div class="mini-block"></div>
+                        <div class="mini-block"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="work">
+          <div class="container">
+            <div class="section-title">
+              <span>01 / work</span>
+              <h2>Selected projects</h2>
+            </div>
+
+            <div class="work-grid">
+              <article class="project-card featured">
+                <div class="project-top">
+                  <span>Flagship</span>
+                  <span>2025</span>
+                </div>
+                <div class="visual" aria-hidden="true"></div>
+                <h3>PickAPart</h3>
+                <p>A full-stack PC builder with guided compatibility, region-aware pricing, and persistent builds.</p>
+                <div class="tags">
+                  <span class="tag">React</span>
+                  <span class="tag">Node</span>
+                  <span class="tag">MongoDB</span>
+                </div>
+                <a class="cta-link" href="#contact"><span>View case study</span><span>→</span></a>
+              </article>
+
+              <article class="project-card">
+                <div class="project-top">
+                  <span>Production</span>
+                  <span>2026</span>
+                </div>
+                <div class="visual" aria-hidden="true"></div>
+                <h3>Dtales</h3>
+                <p>Website systems and portfolio presentation for event campaigns for global brands.</p>
+                <div class="tags">
+                  <span class="tag">WordPress</span>
+                  <span class="tag">UX</span>
+                  <span class="tag">Strategy</span>
+                </div>
+                <a class="cta-link" href="#contact"><span>View case study</span><span>→</span></a>
+              </article>
+
+              <article class="project-card">
+                <div class="project-top">
+                  <span>Side quest</span>
+                  <span>2025</span>
+                </div>
+                <div class="visual" aria-hidden="true"></div>
+                <h3>Platformer</h3>
+                <p>A polished 2D Unity game with enemy AI, progression, and tight interaction feel.</p>
+                <div class="tags">
+                  <span class="tag">Unity</span>
+                  <span class="tag">C#</span>
+                  <span class="tag">Gameplay</span>
+                </div>
+                <a class="cta-link" href="#contact"><span>View case study</span><span>→</span></a>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section id="about">
+          <div class="container about-grid">
+            <div class="portrait" aria-label="Portrait placeholder illustration">
+              <div class="portrait-frame"></div>
+            </div>
+
+            <div>
+              <div class="section-title">
+                <span>02 / about</span>
+                <h2>What I care about</h2>
+              </div>
+              <p class="bio">
+                I'm a full-stack developer with a Creative Computing background, which means I care as much about how something feels to use as whether it works. I've spent the last year building production interfaces for a Dubai-based event agency working with clients like Google, Meta, and Chanel, and shipping side projects that let me push further into frontend craft, design systems, and interaction detail.
+              </p>
+              <p class="bio">
+                Right now I'm deepening into TypeScript and styled-components because I want the tools I use to match the standard of the interfaces I want to build.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section id="skills">
+          <div class="container">
+            <div class="section-title">
+              <span>03 / skills</span>
+              <h2>Core strengths</h2>
+            </div>
+            <div class="skill-grid">
+              <div class="skill-group">
+                <h3>Languages</h3>
+                <ul>
+                  <li>JavaScript</li>
+                  <li>HTML5</li>
+                  <li>CSS3</li>
+                  <li>C#</li>
+                </ul>
+              </div>
+              <div class="skill-group">
+                <h3>Frameworks</h3>
+                <ul>
+                  <li>React</li>
+                  <li>Node.js</li>
+                  <li>Express</li>
+                  <li>Unity</li>
+                </ul>
+              </div>
+              <div class="skill-group">
+                <h3>Data</h3>
+                <ul>
+                  <li>MongoDB</li>
+                  <li>REST APIs</li>
+                </ul>
+              </div>
+              <div class="skill-group">
+                <h3>Tools</h3>
+                <ul>
+                  <li>Git/GitHub</li>
+                  <li>WordPress</li>
+                  <li>Elementor</li>
+                  <li>Passport.js</li>
+                </ul>
+              </div>
+              <div class="skill-group">
+                <h3>Learning</h3>
+                <ul>
+                  <li class="learning">TypeScript</li>
+                  <li class="learning">styled-components</li>
+                  <li class="learning">Testing</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="experience">
+          <div class="container">
+            <div class="section-title">
+              <span>04 / experience</span>
+              <h2>Timeline</h2>
+            </div>
+            <div class="timeline">
+              <div class="timeline-item">
+                <div class="timeline-dot" aria-hidden="true"></div>
+                <div class="timeline-card">
+                  <h3>Dtales Event Creations</h3>
+                  <span>Current · Web Developer</span>
+                  <p>Building and maintaining production web experiences for event campaigns across global brands.</p>
+                </div>
+              </div>
+              <div class="timeline-item">
+                <div class="timeline-dot" aria-hidden="true"></div>
+                <div class="timeline-card">
+                  <h3>PickAPart</h3>
+                  <span>2025 · Full-stack side project</span>
+                  <p>Designed and built a guided PC builder app with user auth, persistence, and region-aware pricing.</p>
+                </div>
+              </div>
+              <div class="timeline-item">
+                <div class="timeline-dot" aria-hidden="true"></div>
+                <div class="timeline-card">
+                  <h3>Unity Platformer</h3>
+                  <span>2025 · Side project</span>
+                  <p>Created a 2D gameplay experience focused on AI behavior, collision, and polished interaction loops.</p>
+                </div>
+              </div>
+              <div class="timeline-item">
+                <div class="timeline-dot" aria-hidden="true"></div>
+                <div class="timeline-card">
+                  <h3>Al Dewan</h3>
+                  <span>2025 · Operations support</span>
+                  <p>Maintained reporting and internal systems while supporting cross-branch operations.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="contact">
+          <div class="container">
+            <div class="contact-card">
+              <div class="section-title">
+                <span>05 / contact</span>
+                <h2>Let’s build something sharp.</h2>
+              </div>
+              <a class="email" href="mailto:jmvitto01@gmail.com">jmvitto01@gmail.com</a>
+              <div class="contact-links">
+                <a href="https://www.linkedin.com/in/johnmhelvs-vitto-54151333" target="_blank" rel="noreferrer">LinkedIn</a>
+                <a href="https://github.com" target="_blank" rel="noreferrer">GitHub</a>
+                <a href="resume.pdf" target="_blank" rel="noreferrer">Download résumé</a>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <div class="container">
+          <small>© <span id="year"></span> John Mhelvs Vitto</small>
+        </div>
+      </footer>
+    </div>
+
+    <script>
+      document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>
